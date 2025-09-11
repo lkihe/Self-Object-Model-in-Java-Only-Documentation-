@@ -18,7 +18,7 @@ Using Java, create a representation of the Self Object Model that is usable and 
 1. **Regular Objects**
    - Just slots pointing to other objects.  
    - May also have a **list of messages** (like instructions).  
-   - If a slot called `parameter` exists, the object acts like a **function definition**:  
+   - If a slot called 'parameter' exists, the object acts like a **function definition**:  
      - On evaluation → a copy is made.  
      - The messages are then sent to the copy.  
 
@@ -31,5 +31,10 @@ Using Java, create a representation of the Self Object Model that is usable and 
    - Contains a **built-in function** (e.g., arithmetic).  
    - On evaluation → a copy is made.  
    - Instead of processing messages, the primitive function within is executed with the copy as input.
+   - These objects **do not** hace any slots.
+
+---
+---
+# Object Creation and Functions
 
 ---
