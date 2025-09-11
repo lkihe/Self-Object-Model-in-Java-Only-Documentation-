@@ -4,12 +4,12 @@ Using Java, create a representation of the Self Object Model that is usable and 
 # What is an "object"
 
 - An **Object** is a collection of **slots**.  
-  - A slot is a `(name → reference to another object)`.  
-  - Some slots can be marked as **parents**, which enable inheritance / delegation behavior.
+  - A slot is a (name → reference to another object).  
+  - Some slots can be marked as **parents**, which enable inheritance / extra behavior when used with certain functions.
 
 - When an Object is **evaluated**:  
   - By default, evaluation produces a **copy of the object**.  
-  - (This is important: it’s not just the same reference.)
+  - (*Important*: it’s not just the same reference.)
 
 ---
 
@@ -23,13 +23,13 @@ Using Java, create a representation of the Self Object Model that is usable and 
      - The messages are then sent to the copy.  
 
 2. **Primitive Data Objects**
-   - Hold an **immutable primitive value** (e.g., number, string).  
-   - Can still have **mutable slots** attached.  
+   - Holds a **primitive value** (e.g., number, string, any "regular" variable).  
+   - Can still have **slots** attached.  
    - On evaluation → produce a copy with the **same primitive value**.
 
 3. **Primitive Function Objects**
-   - Contain a **built-in function** (e.g., arithmetic).  
+   - Contains a **built-in function** (e.g., arithmetic).  
    - On evaluation → a copy is made.  
-   - Instead of processing messages, the **primitive function is executed** with the copy as input.
+   - Instead of processing messages, the primitive function within is executed with the copy as input.
 
 ---
