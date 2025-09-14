@@ -137,7 +137,7 @@ Object sendAMessage(Object selectedObject, String message) {
 		evaluate(selectedObject.slots(message));
 		return (selectedObject.slots(message));
 	} else {
-		//create q queue
+		//create a queue
 		create queue = new queue(Object queuedObject);
 		For every parent slot{
 			queue.add(selectedObject.parentslot);
@@ -157,15 +157,15 @@ Object sendAMessage(Object selectedObject, String message) {
 given an object and a string and a second object (the “parameter”), send the message to the first object, passing the second object as a parameter to the message by setting the “parameter” slot on the object. If the object doesn’t directly have a slot with that name, recursively look in the parent slots via a breadth-first search.
 
 ```java
+//set a parameter slot in selectedObject to be the Obejct parameter before conducting sendaMessage
 Object sendAMessageWithParameters(Object selectedObject, String message, Object parameter) {
-    // set the "parameter" slot before evaluation
     assignSlot(selectedObject, "parameter", parameter);
 
     if (selectedObject.slots(message) != NULL) {
         evaluate(selectedObject.slots(message));
         return (selectedObject.slots(message));
     } else {
-        // create queue for BFS
+	    //create a queue
         create queue = new queue(Object queuedObject);
         For every parent slot {
             queue.add(selectedObject.parentslot);
@@ -181,3 +181,35 @@ Object sendAMessageWithParameters(Object selectedObject, String message, Object 
 ```
 ---
 ---
+
+
+---
+## Why Java?
+
+Java and other object-oriented languages seem to provide a perfect structure to implement a custom object based system such as this SELF system. There are other object-oriented languages but I am more familiar with Java.
+
+---
+## Parent relationships are between objects with lists of messages (I.e., function bodies) and their copies (I.e., function invocations).
+
+- When an object with a list of messages (a **function body**) is evaluated, a **copy** is made to act as the **function invocation**.
+
+- A **parent relationship** links the copy back to the original function body. This allows the invocation to inherit shared behavior, definitions, or helper slots from the function body while keeping its own local state.
+## Why is this important and what are alternative approaches?
+
+- This is important because it provides a clean way to support **scope**, **recursion**, and **code reuse** without duplicating definitions.
+
+- Alternative approaches can include using **classes and instances** within an average programming language
+
+
+---
+
+## Flow of Control
+
+- **If-then-else**: An Object can have 2 slots. One slot represents the chain of events that follows the "if" being true, the other slot represents a chain of events of the "else". What can be in a slot can be other objects (other if-then-else statements) or functions to execute.
+
+- **Recursion**: An Object can have 2 slots. One slot contains a reference to the function body (the definition), and another slot recalls or invokes itself. This allows the object to repeatedly evaluate by sending messages back to its own definition.
+
+- **Loops**: An Object can have 2 slots. One slot represents the loop condition, and the other slot represents the body of the loop. The object repeatedly evaluates the body slot as long as the condition slot evaluates to true.
+
+---
+
