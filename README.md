@@ -1,4 +1,4 @@
-# Self-Object-Model-in-Java-Only-Documentation-
+
 Using Java, create a representation of the Self Object Model that is usable and allows for various capabilities within a custom "object".
 
 # What is an "object"
@@ -191,19 +191,19 @@ Java and other object-oriented languages seem to provide a perfect structure to 
 ---
 ## Parent relationships are between objects with lists of messages (I.e., function bodies) and their copies (I.e., function invocations).
 
-- When an object with a list of messages (a **function body**) is evaluated, a **copy** is made to act as the **function invocation**.
+- When an object with a list of messages (a function body) is evaluated, a copy is made to act as the function invocation.
 
-- A **parent relationship** links the copy back to the original function body. This allows the invocation to inherit shared behavior, definitions, or helper slots from the function body while keeping its own local state.
+- A parent relationship links the copy back to the original function body. This allows the function invocation to inherit shared behavior, definitions, or slots from the (original) function body.
 ## Why is this important and what are alternative approaches?
 
-- This is important because it provides a clean way to support **scope**, **recursion**, and **code reuse** without duplicating definitions.
+- This is important because it provides a clean way to support loops such as recursion without duplicating definitions.
 
-- Alternative approaches can include using **classes and instances** within an average programming language
+- Alternative approaches can include using classes within an average programming language
 
 
 ---
 
-## Flow of Control
+## Basic Flow of Control
 
 - **If-then-else**: An Object can have 2 slots. One slot represents the chain of events that follows the "if" being true, the other slot represents a chain of events of the "else". What can be in a slot can be other objects (other if-then-else statements) or functions to execute.
 
